@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator - EasyWeb Tools</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">EasyWeb Tools</div>
+    <nav>
+        <a href="index.html">Home</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>QR Code Generator</h1>
+    <p>Create your own QR Code for free.</p>
+</section>
+
+<section class="tools-section">
+
+    <h2>Generate QR Code</h2>
+
+    <input type="text" id="qrText"
+    placeholder="Enter text or website URL"
+    style="padding:15px;width:90%;max-width:400px;">
+
+    <br><br>
+
+    <button onclick="generateQR()">Generate QR</button>
+
+    <div id="qrcode"
+    style="margin:30px auto;display:flex;justify-content:center;">
+    </div>
+
+    <button id="downloadBtn" onclick="downloadQR()" style="display:none;">
+        Download QR Code
+    </button>
+
+</section>
+
+<footer>
+    © 2026 EasyWeb Tools
+</footer>
+
+<script>
+
+let qr;
+
+function generateQR() {
+
+    const text = document.getElementById("qrText").value.trim();
+    const qrBox = document.getElementById("qrcode");
+
+    if (!text) {
+        alert("Please enter some text or URL.");
+        return;
+    }
+
+    qrBox.innerHTML = "";
+
+    qr = new QRCode(qrBox, {
+        text: text,
+        width: 220,
+        height: 220,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+    });
+
+    document.getElementById("downloadBtn").style.display = "inline-block";
+}
+
+function downloadQR() {
+
+    const qrBox = document.getElementById("qrcode");
+    const canvas = qrBox.querySelector("canvas");
+    const img = qrBox.querySelector("img");
+
+    let url;
+
+    if (canvas) {
+        url = canvas.toDataURL("image/png");
+    } else if (img && img.src) {
+        url = img.src;
+    } else {
+        alert("Please generate QR Code first.");
+        return;
+    }
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "EasyWeb-QR-Code.png";
+    link.click();
+}
+
+</script>
+
+</body>
+</html>

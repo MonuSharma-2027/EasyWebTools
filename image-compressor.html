@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Compressor - EasyWeb Tools</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">EasyWeb Tools</div>
+    <nav>
+        <a href="index.html">Home</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Image Compressor</h1>
+    <p>Reduce your image size for free.</p>
+</section>
+
+<section class="tools-section">
+    <h2>Compress Your Image</h2>
+
+    <input type="file" id="imageInput" accept="image/*">
+
+    <br><br>
+
+    <label>Image Quality: <span id="qualityValue">70</span>%</label>
+    <br><br>
+
+    <input type="range" id="quality" min="10" max="100" value="70">
+
+    <br><br>
+
+    <button onclick="compressImage()">Compress Image</button>
+
+    <div id="result" style="margin-top:30px;"></div>
+</section>
+
+<footer>
+    © 2026 EasyWeb Tools
+</footer>
+
+<script>
+function compressImage() {
+
+    const file = document.getElementById("imageInput").files[0];
+    const quality = document.getElementById("quality").value / 100;
+    const result = document.getElementById("result");
+
+    if (!file) {
+        alert("Please select an image first.");
+        return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select a valid image.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+
+        const img = new Image();
+
+        img.onload = function() {
+
+            const canvas = document.createElement("canvas");
+            canvas.width = img.width;
+            canvas.height = img.height;
+
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0);
+
+            canvas.toBlob(function(blob) {
+
+                if (!blob) {
+                    alert("Image compression failed.");
+                    return;
+                }
+
+                const url = URL.createObjectURL(blob);
+
+                result.innerHTML = `
+                    <h3>Compression Complete!</h3>
+                    <p>Original Size: ${(file.size / 1024).toFixed(2)} KB</p>
+                    <p>Compressed Size: ${(blob.size / 1024).toFixed(2)} KB</p>
+                    <img src="${url}" style="max-width:250px;margin:20px;">
+                    <br>
+                    <a href="${url}" download="compressed-image.jpg">
+                        <button>Download Image</button>
+                    </a>
+                `;
+
+            }, "image/jpeg", quality);
+        };
+
+        img.src = event.target.result;
+    };
+
+    reader.readAsDataURL(file);
+}
+
+document.getElementById("quality").addEventListener("input", function() {
+    document.getElementById("qualityValue").innerText = this.value;
+});
+</script>
+
+</body>
+</html>

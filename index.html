@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EasyWeb Tools - Free Online Tools</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+</head>
+
+<body>
+
+<header>
+    <div class="logo">EasyWeb Tools</div>
+    <nav>
+        <a href="#" onclick="showHome()">Home</a>
+        <a href="#tools">All Tools</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+
+<button id="themeToggle" onclick="toggleDarkMode()">
+    🌙 Dark Mode
+</button>
+
+    </nav>
+</header>
+
+<section class="hero" id="hero">
+    <h1>Free Online Tools</h1>
+    <p>All Useful Tools at One Place</p>
+    <input type="text" id="searchBox"
+    placeholder="Search your tools..." onkeyup="searchTools()">
+</section>
+
+<section class="tools-section" id="homePage">
+
+<h2>Choose Your Tool</h2>
+
+<div class="tools-container">
+
+<div class="tool-card" data-name="age calculator">
+<h3>🎂 Age Calculator</h3>
+<p>Calculate your age.</p>
+<button onclick="openTool('age')">Use Tool</button>
+</div>
+
+<div class="tool-card" data-name="percentage calculator">
+<h3>📊 Percentage Calculator</h3>
+<p>Calculate percentage.</p>
+<button onclick="openTool('percentage')">Use Tool</button>
+</div>
+
+<div class="tool-card" data-name="emi calculator">
+<h3>💰 EMI Calculator</h3>
+<p>Calculate monthly EMI.</p>
+<button onclick="openTool('emi')">Use Tool</button>
+</div>
+
+<div class="tool-card" data-name="image compressor">
+<h3>🖼️ Image Compressor</h3>
+<p>Reduce image size.</p>
+<button onclick="openTool('image')">Use Tool</button>
+</div>
+
+<div class="tool-card" data-name="qr code generator">
+<h3>🔳 QR Code Generator</h3>
+<p>Create QR Code.</p>
+<button onclick="openTool('qr')">Use Tool</button>
+</div>
+
+<div class="tool-card" data-name="pdf to jpg">
+<h3>📄 PDF to JPG</h3>
+<p>Convert PDF into JPG.</p>
+<button onclick="openTool('pdf')">Use Tool</button>
+</div>
+
+</div>
+</section>
+
+<section id="toolPage" style="display:none; padding:40px 7%; text-align:center;">
+
+<button onclick="showHome()">← Back to Home</button>
+
+<h2 id="toolTitle" style="margin:25px;"></h2>
+
+<div id="toolContent"></div>
+
+</section>
+
+<section id="about" style="text-align:center;padding:35px;">
+<h2>About EasyWeb Tools</h2>
+<p>Free online tools for everyone.</p>
+</section>
+
+<section id="contact" style="text-align:center;padding:35px;">
+<h2>Contact Us</h2>
+<p>Email: contact@easywebtools.com</p>
+</section>
+
+<footer>
+
+
+<div class="footer-links">
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="disclaimer.html">Disclaimer</a>
+    <a href="terms.html">Terms & Conditions</a>
+</div>
+
+
+<p>© 2026 EasyWeb Tools. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
